@@ -1,6 +1,6 @@
 ## Configuring and starting an executable JAR locally
 
-The simplest way to configure and start a local process for your test to define a LocalTestProcessCtl bean in your test's configuration.
+The simplest way to configure and start a local process for your test is to define a LocalTestProcessCtl bean in your test's configuration.
 ```
 @Bean
 public LocalTestProcessCtl appUnderTestPrcess() {
@@ -11,7 +11,8 @@ public LocalTestProcessCtl appUnderTestPrcess() {
 ```
 
 - Waiting for your process to start
-  You can define a WaitStrategy so test execution starts after your process is fully online.
+
+You can define a WaitStrategy so test execution starts after your process is fully online.
 ```
 @Bean
 public LocalTestProcessCtl appUnderTestPrcess() {
@@ -24,7 +25,9 @@ public LocalTestProcessCtl appUnderTestPrcess() {
 The above configuration will run your process and scan its output looking for the specified message pattern. Test execution will start only after the given log message is read.
 
 - Using the LocalAppProcessConfigTemplate 
-  Instead of manually building your test process, you can externalize this configuration. In the below example. The below example show how to do that. To learn more about externalized spring configuration, you can read [this article](https://docs.spring.io/spring-boot/docs/2.1.9.RELEASE/reference/html/boot-features-external-config.html).
+  
+
+Instead of manually building your test process, you can externalize this configuration. The below example shows how to do that. To learn more about externalized spring configuration, you can read [this article](https://docs.spring.io/spring-boot/docs/2.1.9.RELEASE/reference/html/boot-features-external-config.html).
 ```
 @Configuration
 @EnableConfigurationProperties
