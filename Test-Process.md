@@ -5,7 +5,7 @@ The simplest way to configure and start a local process for your test is to defi
 @Bean
 public LocalTestProcessCtl appUnderTestPrcess() {
     return LocalTestProcessCtl.builder()
-        .command(() -> "java -jar my-app.jar")
+        .command(() -> new CommandLine("java").addArgument("-jar").addArgument("my-app.jar"))
         .build();
 }
 ```
