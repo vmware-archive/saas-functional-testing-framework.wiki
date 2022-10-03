@@ -10,7 +10,7 @@ public LocalTestProcessCtl appUnderTestPrcess() {
 }
 ```
 
-- Waiting for your process to start
+- ### Waiting for your process to start
 
 You can define a WaitStrategy so test execution starts after your process is fully online.
 ```
@@ -24,7 +24,7 @@ public LocalTestProcessCtl appUnderTestPrcess() {
 ```
 The above configuration will run your process and scan its output looking for the specified message pattern. Test execution will start only after the given log message is read.
 
-- Using the LocalAppProcessConfigTemplate 
+- ### Using the LocalAppProcessConfigTemplate 
   
 
 Instead of manually building your test process, you can externalize this configuration. The below example shows how to do that. To learn more about externalized spring configuration, you can read [this article](https://docs.spring.io/spring-boot/docs/2.1.9.RELEASE/reference/html/boot-features-external-config.html).
@@ -93,3 +93,29 @@ For example, with the below configuration, we can schedule the execution of seve
              .build();
 }
 ```
+## Wait Strategies
+You configure wait strategies for your test process so that test execution proceeds only when your process is healthy. We have already demonstrated how a `WaitStrategy` is configured for a test process. Let's now take a deeper look at the wait strategies that the framework provides.
+
+- ### Polling an HTTP endpoint
+```
+new WaitStrategyBuilder()
+    .forHttp("http://lvh.me:8080/health")
+    .build();
+```
+The HTTP wait strategy verifies that the configured endpoint is reachable and returns an HTTP 200 (OK) status code. The connect timeout is 1 second and the read timeout is 10 seconds.
+- ### Scanning the test process' standard output for a message pattern
+```
+new WaitStrategyBuilder()
+    .forLogMessagePattern(".*all systems up.*")
+    .build();
+```
+This wait strategy scans your process' standard output line by line and tries to match the provided regular expression against each line.
+- ### Composing wait strategies
+```
+new WaitStrategyBuilder()
+    .forHttp("http://lvh.me:8080/health")
+    .forHttp("http://lvh.me:8080/api/ready")
+    .forLogMessagePattern(".*all systems up.*")
+    .build();
+```
+You can compose multiple wait strategies. The composite wait strategy completes only when all of the provided wait strategies have completed. Note that wait strategies are not ordered in any way and the framework neither expects nor enforces this ordering.
